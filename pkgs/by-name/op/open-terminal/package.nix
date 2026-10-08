@@ -34,6 +34,7 @@ python3Packages.buildPythonApplication (finalAttrs: {
       pyautogui
       pyperclip
       pypdf
+      pyperclip
       python-docx
       python-multipart
       python-pptx
@@ -54,6 +55,16 @@ python3Packages.buildPythonApplication (finalAttrs: {
       nbclient
     ];
   };
+
+  # nixpkgs ships pyautogui 0.9.53: the newer 0.9.54 was never tagged upstream,
+  # only published as a PyPI sdist. Every pyautogui API used here (size, moveTo,
+  # scroll/hscroll, click, keyDown/keyUp, mouseDown/mouseUp, hotkey,
+  # KEYBOARD_KEYS, PAUSE, FAILSAFE) already exists in 0.9.53, so relax the bound
+  # instead of disabling pythonRuntimeDepsCheck.
+  postPatch = ''
+    substituteInPlace pyproject.toml \
+      --replace-fail 'pyautogui>=0.9.54' 'pyautogui>=0.9.53'
+  '';
 
   # No python tests nor --version flag
   doCheck = false;
