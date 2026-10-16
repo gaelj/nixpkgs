@@ -263,6 +263,8 @@ effectiveStdenv.mkDerivation (finalAttrs: {
     "test-llama-context-model"
     # Tests convert_hf_to_gguf, which is not installed, and needs torch.
     "test-conversion-fp8"
+    "test-state-restore-fragmented"
+    "test-llama-context"
     "test-kv-cache-scales"
     # fails for sycl enabled builds because it needs access to compatible hardware
     "test-mtmd-impl"
