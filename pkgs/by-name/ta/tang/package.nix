@@ -1,45 +1,57 @@
 {
-  lib,
-  stdenv,
-  fetchFromGitHub,
-  pkg-config,
   asciidoc,
+  fetchFromGitHub,
+  gitUpdater,
   jansson,
   jose,
-  http-parser,
-  systemdLibs,
+  lib,
+  llhttp,
+  makeWrapper,
   meson,
   ninja,
-  makeWrapper,
-  testers,
-  tang,
-  gitUpdater,
   nixosTests,
+  pkg-config,
+  stdenv,
+  systemdLibs,
+  tang,
+  testers,
+  versionCheckHook,
 }:
 
 stdenv.mkDerivation (finalAttrs: {
   pname = "tang";
-  version = "15";
+  version = "17";
 
   src = fetchFromGitHub {
     owner = "latchset";
     repo = "tang";
     tag = "v${finalAttrs.version}";
-    hash = "sha256-nlC2hdNzQZrfirjS2gX4oFp2OD1OdxmLsN03hfxD3ug=";
+    hash = "sha256-vOJHylxTvl+qAsyQn2x3ZuNBZCg6/t+qC755JxAnPhM=";
   };
+
+  patches = [ ./meson-no-dirs-on-native.patch ];
+
+  # tang 17's `pqc` option defaults to `auto`, and nixpkgs forces
+  # `auto_features=enabled`; nixpkgs' jose 14 lacks the ML-KEM API that tang
+  # probes for, so opt out explicitly instead of failing configure.
+  mesonFlags = [
+    "-Dpqc=disabled"
+    # tang 17's test-keys triggers a GCC 16 -Wformat-truncation warning
+    "-Dwerror=false"
+  ];
 
   nativeBuildInputs = [
     asciidoc
+    makeWrapper
     meson
     ninja
     pkg-config
-    makeWrapper
   ];
 
   buildInputs = [
     jansson
     jose
-    http-parser
+    llhttp
     systemdLibs
   ];
 
@@ -53,6 +65,10 @@ stdenv.mkDerivation (finalAttrs: {
     wrapProgram $out/libexec/tangd-keygen --prefix PATH ":" ${lib.makeBinPath [ jose ]}
     wrapProgram $out/libexec/tangd-rotate-keys --prefix PATH ":" ${lib.makeBinPath [ jose ]}
   '';
+
+  versionCheckProgram = "${placeholder "out"}/libexec/tangd";
+  nativeInstallCheckInputs = [ versionCheckHook ];
+  doInstallCheck = true;
 
   passthru = {
     tests = {
@@ -73,5 +89,6 @@ stdenv.mkDerivation (finalAttrs: {
     maintainers = with lib.maintainers; [ fpletz ];
     license = lib.licenses.gpl3Plus;
     mainProgram = "tangd";
+    platforms = lib.platforms.linux;
   };
 })
