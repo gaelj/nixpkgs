@@ -7,16 +7,14 @@
 
 python3Packages.buildPythonApplication (finalAttrs: {
   pname = "oikb";
-  version = "0.6.0";
+  version = "0.6.1";
   pyproject = true;
-
-  __structuredAttrs = true;
 
   src = fetchFromGitHub {
     owner = "open-webui";
     repo = "oikb";
-    rev = "v${finalAttrs.version}";
-    hash = "sha256-zh8BtAurJH8lKhlPywqlMI6dw12iuYJ0uU81ARXDArQ=";
+    tag = "v${finalAttrs.version}";
+    hash = "sha256-fLkPBC7PDhyrr+7KnubEwmzTc5gyvd4SalcPKo18ONI=";
   };
 
   build-system = with python3Packages; [
@@ -52,7 +50,7 @@ python3Packages.buildPythonApplication (finalAttrs: {
   #   oikb.overridePythonAttrs (old: {
   #     dependencies = old.dependencies ++ oikb.optional-dependencies.s3;
   #   })
-  passthru.optional-dependencies = with python3Packages; {
+  optional-dependencies = with python3Packages; {
     s3 = [ boto3 ];
     r2 = [ boto3 ];
     gcs = [ google-cloud-storage ];
@@ -79,8 +77,7 @@ python3Packages.buildPythonApplication (finalAttrs: {
   };
 
   # The upstream test suite hits network / external services (Confluence,
-  # Slack, S3, ...) via respx-mocked httpx clients; skip to keep the
-  # build hermetic
+  # Slack, S3, ...) via respx-mocked httpx clients
   doCheck = false;
 
   pythonImportsCheck = [ "oikb" ];
@@ -91,6 +88,7 @@ python3Packages.buildPythonApplication (finalAttrs: {
   meta = {
     description = "Sync anything to Open WebUI Knowledge Bases";
     homepage = "https://github.com/open-webui/oikb";
+    changelog = "https://github.com/open-webui/oikb/releases/tag/${finalAttrs.src.tag}";
     license = lib.licenses.mit;
     platforms = lib.platforms.all;
     mainProgram = "oikb";
