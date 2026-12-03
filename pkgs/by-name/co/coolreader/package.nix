@@ -8,6 +8,7 @@
   fribidi,
   libunibreak_7,
   zstd,
+  nix-update-script,
 }:
 
 stdenv.mkDerivation (finalAttrs: {
@@ -35,6 +36,13 @@ stdenv.mkDerivation (finalAttrs: {
     libunibreak_7
     zstd
   ];
+
+  passthru.updateScript = nix-update-script {
+    extraArgs = [
+      "--version-regex"
+      "cr(.*)"
+    ];
+  };
 
   meta = {
     broken = stdenv.hostPlatform.isDarwin;
