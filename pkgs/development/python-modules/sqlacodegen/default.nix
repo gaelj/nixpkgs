@@ -17,14 +17,14 @@
 
 buildPythonPackage (finalAttrs: {
   pname = "sqlacodegen";
-  version = "4.0.4";
+  version = "5.0.0";
   pyproject = true;
 
   src = fetchFromGitHub {
     owner = "agronholm";
     repo = "sqlacodegen";
     tag = finalAttrs.version;
-    hash = "sha256-ZNlMqFmj2vVlhfo9EooQNYH8pRmsqCov9CGtm2xBzC4=";
+    hash = "sha256-U3nrRxqcTaqU9dL6Dpb8gIlvlGfITvB4O6ApgoiHxqg=";
   };
 
   build-system = [ setuptools-scm ];
