@@ -9,17 +9,17 @@
 
 rustPlatform.buildRustPackage (finalAttrs: {
   pname = "red-table";
-  version = "0.9.2";
+  version = "0.10.0";
   __structuredAttrs = true;
 
   src = fetchFromGitHub {
     owner = "volker-schukai";
     repo = "red-table";
     tag = finalAttrs.version;
-    hash = "sha256-YnfTnn2Od+FZmJi9jvCzj9IZ0Y3Mth9zJFiMXZaxYYU=";
+    hash = "sha256-Rszm05JUIh+ESzG02NbyzaF7DmhOUtdClv5MdQxun2M=";
   };
 
-  cargoHash = "sha256-OCw8KtiAHbS1IBuCCC7dAs/rTA9s+6se2wtuUBISebA=";
+  cargoHash = "sha256-jMGAoubUNHQfZbPUwVcAkllB2t3rJ3mb4TlhdlzhOhA=";
 
   nativeBuildInputs = [ installShellFiles ];
 
