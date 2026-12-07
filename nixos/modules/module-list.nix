@@ -1778,6 +1778,7 @@
   ./services/web-apps/grocy.nix
   ./services/web-apps/guacamole-client.nix
   ./services/web-apps/guacamole-server.nix
+  ./services/web-apps/guard-spec.nix
   ./services/web-apps/hatsu.nix
   ./services/web-apps/haven.nix
   ./services/web-apps/healthchecks.nix
