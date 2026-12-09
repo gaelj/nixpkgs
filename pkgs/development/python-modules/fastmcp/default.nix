@@ -11,6 +11,7 @@
 
   # dependencies
   fastmcp-slim,
+  fastmcp-tasks,
 
   # tests
   dirty-equals,
@@ -62,8 +63,7 @@ buildPythonPackage (finalAttrs: {
     code-mode = fastmcp-slim.optional-dependencies.code-mode;
     gemini = fastmcp-slim.optional-dependencies.gemini;
     openai = fastmcp-slim.optional-dependencies.openai;
-    # The standalone fastmcp-tasks distribution is not packaged yet
-    tasks = [ ];
+    tasks = [ fastmcp-tasks ];
   };
 
   pythonImportsCheck = [ "fastmcp" ];
