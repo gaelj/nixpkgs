@@ -14288,6 +14288,8 @@ self: super: with self; {
 
   precisely = callPackage ../development/python-modules/precisely { };
 
+  prefab-ui = callPackage ../development/python-modules/prefab-ui { };
+
   prefect = callPackage ../development/python-modules/prefect { };
 
   prefixed = callPackage ../development/python-modules/prefixed { };
