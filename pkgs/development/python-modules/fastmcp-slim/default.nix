@@ -1,7 +1,6 @@
 {
   lib,
   buildPythonPackage,
-  fetchpatch,
   pythonAtLeast,
   fastmcp,
 
@@ -13,25 +12,27 @@
   anthropic,
   authlib,
   azure-identity,
+  certifi,
   cyclopts,
   exceptiongroup,
   google-genai,
   griffelib,
-  httpx,
+  httpx2,
   joserfc,
   jsonref,
   jsonschema-path,
   mcp,
+  mcp-types,
   openai,
   openapi-pydantic,
   opentelemetry-api,
   packaging,
   platformdirs,
+  prefab-ui,
   py-key-value-aio,
   pydantic,
   pydantic-monty,
   pydantic-settings,
-  pydocket,
   pyjwt,
   pyperclip,
   python-dotenv,
@@ -54,23 +55,13 @@ buildPythonPackage (finalAttrs: {
   sourceRoot = "${finalAttrs.src.name}/fastmcp_slim";
   pyproject = true;
 
-  patches = [
-    # Fix python 3.14 compatibility (https://github.com/PrefectHQ/fastmcp/pull/4796)
-    # TODO: remove when updating to the next release
-    (fetchpatch {
-      url = "https://github.com/PrefectHQ/fastmcp/commit/6be0ac8e15d35ff8f5121266855bc34c1158c9a1.patch";
-      includes = [ "fastmcp/tools/function_tool.py" ];
-      stripLen = 1;
-      hash = "sha256-zAWIPAH7q9pIOmqWIup5DIDpVk1hOEDxdqQt7QuU8oI=";
-    })
-  ];
-
   build-system = [
     hatchling
     uv-dynamic-versioning
   ];
 
   dependencies = [
+    mcp-types
     platformdirs
     pydantic
     pydantic-settings
@@ -81,12 +72,14 @@ buildPythonPackage (finalAttrs: {
   ++ pydantic.optional-dependencies.email;
 
   optional-dependencies = {
-    anthropic = [ anthropic ];
-    apps = [
-      # unpackaged prefab-ui
+    anthropic = [
+      anthropic
+      certifi
     ];
+    apps = [ prefab-ui ];
     azure = [
       azure-identity
+      certifi
       pyjwt
     ];
     client = [
@@ -99,19 +92,26 @@ buildPythonPackage (finalAttrs: {
     ++ py-key-value-aio.optional-dependencies.memory;
     code-mode = [ pydantic-monty ];
     gemini = [
+      certifi
       google-genai
       jsonref
     ];
+    # unpackaged: typesafe-sdk
+    jev = [ ];
     mcp = [
       exceptiongroup
-      httpx
+      httpx2
       mcp
       opentelemetry-api
       starlette
     ];
-    openai = [ openai ];
+    openai = [
+      certifi
+      openai
+    ];
     server = [
       authlib
+      certifi
       cyclopts
       griffelib
       joserfc
@@ -132,9 +132,6 @@ buildPythonPackage (finalAttrs: {
     ++ py-key-value-aio.optional-dependencies.filetree
     ++ py-key-value-aio.optional-dependencies.keyring
     ++ py-key-value-aio.optional-dependencies.memory;
-    tasks = [
-      pydocket
-    ];
   };
 
   pythonImportsCheck = [ "fastmcp" ];
@@ -173,9 +170,8 @@ buildPythonPackage (finalAttrs: {
   doCheck = pythonAtLeast "3.14";
 
   meta = {
-    broken = lib.versionAtLeast mcp.version "2";
     description = "Dependency-slim FastMCP package";
-    changelog = "https://github.com/jlowin/fastmcp/releases/tag/${finalAttrs.src.tag}";
+    changelog = "https://github.com/PrefectHQ/fastmcp/releases/tag/${finalAttrs.src.tag}";
     homepage = "https://github.com/PrefectHQ/fastmcp/tree/main/fastmcp_slim";
     license = lib.licenses.asl20;
     maintainers = with lib.maintainers; [ GaetanLepage ];
