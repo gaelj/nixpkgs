@@ -32,6 +32,31 @@ buildPythonPackage (finalAttrs: {
   postPatch = ''
     substituteInPlace pyproject.toml \
       --replace-fail '"uv_build>=0.10.11,<0.11.0"' '"uv_build>=0.10.11"'
+
+    # pandas 3.0.4 predates the future.infer_freq_returns_offset option that
+    # upstream relies on (needed only from pandas >= 3.1), so every
+    # load_dataset fails with "No such keys(s)" from pd.option_context.
+    # Fall back to the plain call when the option is unknown; infer_frequency
+    # already copes with both str and BaseOffset results.
+    python - <<'PY'
+    import pathlib
+
+    path = pathlib.Path("src/timestral_mcp/data/frequency.py")
+    text = path.read_text()
+    old = (
+        '    with pd.option_context("future.infer_freq_returns_offset", True):\n'
+        '        inferred = pd.infer_freq(idx)\n'
+    )
+    new = (
+        '    try:\n'
+        '        with pd.option_context("future.infer_freq_returns_offset", True):\n'
+        '            inferred = pd.infer_freq(idx)\n'
+        '    except pd.errors.OptionError:\n'
+        '        inferred = pd.infer_freq(idx)\n'
+    )
+    assert old in text, "frequency.py: pandas option_context patch site not found"
+    path.write_text(text.replace(old, new, 1))
+    PY
   '';
 
   dependencies = [
