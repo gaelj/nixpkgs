@@ -21322,6 +21322,8 @@ self: super: with self; {
 
   timestral = callPackage ../development/python-modules/timestral { };
 
+  timestral-mcp = callPackage ../development/python-modules/timestral-mcp { };
+
   timetagger = callPackage ../development/python-modules/timetagger { };
 
   timezonefinder = callPackage ../development/python-modules/timezonefinder { };
