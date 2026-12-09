@@ -5,15 +5,7 @@
   nix-update-script,
 }:
 
-let
-  pythonPackages = python3Packages.overrideScope (
-    final: prev: {
-      # Necessary until fastmcp works with mcp 2.x
-      mcp = final.mcp_1;
-    }
-  );
-in
-pythonPackages.buildPythonApplication (finalAttrs: {
+python3Packages.buildPythonApplication (finalAttrs: {
   pname = "hindsight-api-slim";
   version = "1.3.0";
   pyproject = true;
@@ -27,7 +19,7 @@ pythonPackages.buildPythonApplication (finalAttrs: {
 
   sourceRoot = "${finalAttrs.src.name}/hindsight-api-slim";
 
-  build-system = with pythonPackages; [ hatchling ];
+  build-system = with python3Packages; [ hatchling ];
 
   pythonRemoveDeps = [
     # Not packaged in nixpkgs, and only used by the optional Copilot LLM provider
@@ -46,7 +38,7 @@ pythonPackages.buildPythonApplication (finalAttrs: {
   ];
 
   dependencies =
-    with pythonPackages;
+    with python3Packages;
     [
       aiohttp
       alembic
