@@ -11,18 +11,19 @@
 
 buildGoModule (finalAttrs: {
   pname = "age-plugin-tpm";
-  version = "1.0.1";
+  version = "1.0.2-unstable-2026-12-05";
 
   src = fetchFromGitHub {
-    owner = "Foxboron";
+    owner = "leoncamel"; # "Foxboron";
     repo = "age-plugin-tpm";
-    tag = "v${finalAttrs.version}";
-    hash = "sha256-1BHVQY8ZexwdjchQiG8aQMEPukq/3ez+QYY1X67DgPc=";
+    # tag = "v${finalAttrs.version}";
+    rev = "feat/tagv2-mlkem768-pq";
+    hash = "sha256-shkmRwrUp3qOn8y3utFg+plPzbaSePp5WLBH3WwDT04=";
   };
 
   proxyVendor = true;
 
-  vendorHash = "sha256-CbgDGyVQ9MTYCe56M1VzMnap5P6Y9p4jnK8tyr3zh20=";
+  vendorHash = "sha256-3mowMNt8brgxyxagoDRZpO2CFlyG2FbyPhTXnWBbWmU=";
 
   nativeCheckInputs = [
     age
