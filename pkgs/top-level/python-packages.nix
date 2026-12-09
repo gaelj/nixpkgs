@@ -21250,6 +21250,8 @@ self: super: with self; {
 
   timeslot = callPackage ../development/python-modules/timeslot { };
 
+  timestral = callPackage ../development/python-modules/timestral { };
+
   timetagger = callPackage ../development/python-modules/timetagger { };
 
   timezonefinder = callPackage ../development/python-modules/timezonefinder { };
