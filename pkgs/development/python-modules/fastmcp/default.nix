@@ -3,7 +3,6 @@
   stdenv,
   buildPythonPackage,
   fetchFromGitHub,
-  fetchpatch,
   writableTmpDirAsHomeHook,
 
   # build-system
@@ -30,25 +29,15 @@
 
 buildPythonPackage (finalAttrs: {
   pname = "fastmcp";
-  version = "3.4.7";
+  version = "4.1.4";
   pyproject = true;
 
   src = fetchFromGitHub {
     owner = "PrefectHQ";
     repo = "fastmcp";
     tag = "v${finalAttrs.version}";
-    hash = "sha256-EysVbtFbop5ENupc9T5EmtUSZ8osVtQSzpwa6rea/OQ=";
+    hash = "sha256-0dYllqo4mrKmJoX7QMobAOMXQK7qr2wcvxEqQvwAbbM=";
   };
-
-  patches = [
-    # Fix python 3.14 compatibility (https://github.com/PrefectHQ/fastmcp/pull/4796)
-    # TODO: remove when updating to the next release
-    (fetchpatch {
-      url = "https://github.com/PrefectHQ/fastmcp/commit/6be0ac8e15d35ff8f5121266855bc34c1158c9a1.patch";
-      includes = [ "fastmcp_slim/fastmcp/tools/function_tool.py" ];
-      hash = "sha256-7N86b5sslWLgoB2dS2Xh3JfZX3oTHeXfeSJOaWKI5b0=";
-    })
-  ];
 
   postPatch = ''
     substituteInPlace pyproject.toml \
@@ -73,7 +62,8 @@ buildPythonPackage (finalAttrs: {
     code-mode = fastmcp-slim.optional-dependencies.code-mode;
     gemini = fastmcp-slim.optional-dependencies.gemini;
     openai = fastmcp-slim.optional-dependencies.openai;
-    tasks = fastmcp-slim.optional-dependencies.tasks;
+    # The standalone fastmcp-tasks distribution is not packaged yet
+    tasks = [ ];
   };
 
   pythonImportsCheck = [ "fastmcp" ];
@@ -117,8 +107,7 @@ buildPythonPackage (finalAttrs: {
     # Hang forever
     "test_nested_streamable_http_server_resolves_correctly"
 
-    # Requires prefab-ui (optional dependency)
-    # https://github.com/NixOS/nixpkgs/pull/510123 adds the prefab-ui package.
+    # Expensive app tests: they spin up dev servers and render apps
     "TestPrefabAppConfig"
     "test_doc_examples_quality"
     "test_run_dev_apps_with_host"
@@ -148,6 +137,13 @@ buildPythonPackage (finalAttrs: {
     "test_convert_single_image_content_to_anthropic_message"
     "test_convert_list_content_with_image_and_text"
     "test_convert_messages_with_tool_result_content"
+    "test_handler_preserves_temperature_on_the_wire"
+
+    # Code-mode tests need pydantic-monty >= 1.1, nixpkgs ships 0.x
+    "test_code_mode_returns_task_tool_result"
+
+    # Newer openapi-spec-validator rejects the vendored 3.1.2 schema
+    "test_parse_every_openapi31_patch_version"
   ]
   ++ lib.optionals stdenv.hostPlatform.isAarch64 [
     # floating point error
@@ -155,12 +151,15 @@ buildPythonPackage (finalAttrs: {
   ];
 
   disabledTestPaths = [
-    # Requires prefab-ui (optional dependency)
+    # Expensive app tests
     "tests/apps"
     "tests/test_apps_prefab.py"
     "tests/test_fastmcp_app.py"
     # Subprocess crash recovery tests are flaky in sandbox
     "tests/client/test_stdio.py"
+    # Code-mode/monty tests need pydantic-monty >= 1.1, nixpkgs ships 0.x
+    "tests/experimental/transforms/test_code_mode.py"
+    "tests/experimental/transforms/test_monty_callback_lifecycle.py"
   ];
 
   __darwinAllowLocalNetworking = true;
