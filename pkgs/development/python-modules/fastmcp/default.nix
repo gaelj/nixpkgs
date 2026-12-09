@@ -125,8 +125,7 @@ buildPythonPackage (finalAttrs: {
     "test_uv_transport"
     "test_uv_transport_module"
 
-    # Requires prefab-ui (optional dependency)
-    # https://github.com/NixOS/nixpkgs/pull/510123 adds the prefab-ui package.
+    # Expensive app tests: they spin up dev servers and render apps
     "test_doc_examples_quality"
     "test_run_dev_apps_log_panel_propagation"
     "test_run_dev_apps_with_host"
@@ -167,7 +166,7 @@ buildPythonPackage (finalAttrs: {
   ];
 
   disabledTestPaths = [
-    # Requires prefab-ui (optional dependency)
+    # Expensive app tests: they spin up dev servers and render apps
     "tests/apps"
     "tests/cli/test_apps_dev_server.py"
     "tests/server/test_session_scope.py"

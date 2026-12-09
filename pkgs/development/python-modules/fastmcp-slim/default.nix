@@ -30,6 +30,7 @@
   opentelemetry-api,
   packaging,
   platformdirs,
+  prefab-ui,
   py-key-value-aio,
   pydantic,
   pydantic-monty_1,
@@ -77,9 +78,7 @@ buildPythonPackage (finalAttrs: {
       anthropic
       certifi
     ];
-    apps = [
-      # unpackaged prefab-ui
-    ];
+    apps = [ prefab-ui ];
     azure = [
       azure-identity
       certifi
