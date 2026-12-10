@@ -7,14 +7,14 @@
 
 python3Packages.buildPythonApplication (finalAttrs: {
   pname = "oikb";
-  version = "0.6.1";
+  version = "0.6.2";
   pyproject = true;
 
   src = fetchFromGitHub {
     owner = "open-webui";
     repo = "oikb";
     tag = "v${finalAttrs.version}";
-    hash = "sha256-fLkPBC7PDhyrr+7KnubEwmzTc5gyvd4SalcPKo18ONI=";
+    hash = "sha256-m6z2zCDgM3MQ9ED3SCgZZcNXimbbsVWcoDDPqdQLEF8=";
   };
 
   build-system = with python3Packages; [
