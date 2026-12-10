@@ -1,0 +1,45 @@
+--- a/src/timestral_mcp/models.py	2026-12-10 13:27:52.407255827 +0100
++++ b/src/timestral_mcp/models.py	2026-12-10 13:27:52.426364429 +0100
+@@ -2,8 +2,10 @@
+ 
+ from __future__ import annotations
+ 
++import os
+ import threading
+ from collections.abc import Callable
++from pathlib import Path
+ from typing import Any
+ 
+ from timestral_mcp.config import MODEL_REPO, MODEL_SIZES, MODEL_WEIGHTS_MB, get_settings
+@@ -15,10 +17,21 @@
+ _factory: ForecasterFactory | None = None
+ 
+ 
++def _local_model_dir(size: str) -> Path | None:
++    """Checkpoint pre-fetched at build time (``TIMESTRAL_MODELS_DIR/<SIZE>``), if any."""
++    root = os.environ.get("TIMESTRAL_MODELS_DIR")
++    if not root:
++        return None
++    path = Path(root) / size
++    return path if (path / "config.json").is_file() else None
++
++
+ def _default_factory(size: str) -> Any:
+     from timestral import TimestralForecaster
+ 
+-    return TimestralForecaster.from_pretrained(MODEL_REPO.format(size=size), device=get_settings().device)
++    local = _local_model_dir(size)
++    path_or_repo_id = str(local) if local is not None else MODEL_REPO.format(size=size)
++    return TimestralForecaster.from_pretrained(path_or_repo_id, device=get_settings().device)
+ 
+ 
+ def set_factory(factory: ForecasterFactory | None) -> None:
+@@ -56,6 +69,8 @@
+     """True if the weights are already in the Hugging Face cache (no download needed)."""
+     if _factory is not None:  # custom factory (tests): downloads nothing
+         return True
++    if _local_model_dir(size) is not None:  # pre-fetched locally, nothing to download
++        return True
+     from huggingface_hub import try_to_load_from_cache
+ 
+     found = try_to_load_from_cache(MODEL_REPO.format(size=size), "model.safetensors")
