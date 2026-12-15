@@ -266,6 +266,7 @@ nix-update --build --commit -u playwright
 nix-update --build --commit -u powershell
 nix-update --build --commit -u protonmail-bridge
 nix-update --build --commit -u qemu
+nix-update --build --commit -u soranix
 nix-update --build --commit -u trezor-suite
 nix-update --build --commit -u trivy
 nix-update --build --commit -u vlc
