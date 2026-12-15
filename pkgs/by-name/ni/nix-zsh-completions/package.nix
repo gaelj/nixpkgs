@@ -6,7 +6,7 @@
 
 stdenvNoCC.mkDerivation (finalAttrs: {
   pname = "nix-zsh-completions";
-  version = "0.5.1-unstable-2025-12-12";
+  version = "0.5.1";
 
   src = fetchFromGitHub {
     owner = "nix-community";
