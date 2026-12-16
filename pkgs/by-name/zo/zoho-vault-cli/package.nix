@@ -11,12 +11,12 @@
 
 stdenv.mkDerivation (finalAttrs: {
   pname = "zoho-vault-cli";
-  version = "1.1.1";
+  version = "1.1.2";
   __structuredAttrs = true;
 
   src = fetchurl {
     url = "https://downloads.zohocdn.com/vault-cli-desktop/linux/zv_cli.zip";
-    hash = "sha256-Pdj+oM6tYHJRE3Zc9iYy8Xo7NFB2ut98OEZbZSyXvBo=";
+    hash = "sha256-hiomIf5hWI8KN6sphbOOSpxBOIos7tiO7U1AnirWXdw=";
   };
 
   nativeBuildInputs = [
