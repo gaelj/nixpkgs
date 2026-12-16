@@ -23,6 +23,10 @@ buildPythonPackage (finalAttrs: {
     hash = "sha256-oN4nr4p/vPpg5620LEpqYILofYl2rpaPN5lJqySR6ZE=";
   };
 
+  patches = [
+    ./fix-btrfs-scandir-test.patch
+  ];
+
   build-system = [
     hatch-vcs
     hatchling
