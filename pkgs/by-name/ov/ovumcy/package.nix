@@ -9,14 +9,14 @@
 
 buildGoModule (finalAttrs: {
   pname = "ovumcy";
-  version = "2.4.1";
+  version = "2.5.0";
   __structuredAttrs = true;
 
   src = fetchFromGitHub {
     owner = "ovumcy";
     repo = "ovumcy-web";
     tag = "v${finalAttrs.version}";
-    hash = "sha256-2+ghLNIJi4xAsEXKwc4KA30x1R+cXOMXZY0jBXjUbZM=";
+    hash = "sha256-BcLrx3J49nAZoPtJL3EG/gMNLjOz04F7YJyzX0jCkos=";
   };
 
   # Kept at the top level because nix-update only refreshes `pkg.npmDeps`; it
@@ -24,7 +24,7 @@ buildGoModule (finalAttrs: {
   npmDeps = fetchNpmDeps {
     name = "ovumcy-frontend-${finalAttrs.version}-npm-deps";
     inherit (finalAttrs) src;
-    hash = "sha256-x3tbs4XaWt40kINlGQT2Oh9DNP6wylsshFStgalgNE4=";
+    hash = "sha256-YaDH5yQ2rJ1Oh7ps5c/EkOF0DcYF+3RK5MSGaE8VvyQ=";
   };
 
   frontend = buildNpmPackage {
@@ -39,13 +39,13 @@ buildGoModule (finalAttrs: {
     '';
   };
 
-  # go.mod requires go 1.27.4, but nixpkgs only has go 1.27.3. The patch release
+  # go.mod requires go 1.27.5, but nixpkgs only has go 1.27.4. The patch release
   # adds no language or standard library features, so trim it.
   postPatch = ''
-    substituteInPlace go.mod --replace-fail 'go 1.27.4' 'go 1.27.3'
+    substituteInPlace go.mod --replace-fail 'go 1.27.5' 'go 1.27.4'
   '';
 
-  vendorHash = "sha256-RJorNvLuxKGJmnj81Pcg3pOshT8In5Q7FckeTC6eLWE=";
+  vendorHash = "sha256-C5xE3O9LGh7Qv+4tTflkZmafUp8PTQa18wgTWnrsmh8=";
 
   subPackages = [ "cmd/ovumcy" ];
 
