@@ -7,7 +7,7 @@
 buildNpmPackage (finalAttrs: {
   pname = "${llama-swap.pname}-ui";
   inherit (llama-swap) version src;
-  npmDepsHash = "sha256-VDw00KHXSyShQgMXop4+3lSDcXMtQmdMeOak9HX8msk=";
+  npmDepsHash = "sha256-0D8njxxPXK+sa+cJfEMHQ9UrF6coflHYIlMZpQ5nudI=";
 
   postPatch = ''
     substituteInPlace vite.config.ts \
