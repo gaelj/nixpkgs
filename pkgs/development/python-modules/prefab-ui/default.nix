@@ -15,13 +15,13 @@
 
 buildPythonPackage (finalAttrs: {
   pname = "prefab-ui";
-  version = "0.21.1";
+  version = "0.22.0";
   pyproject = true;
 
   src = fetchPypi {
     pname = "prefab_ui";
     inherit (finalAttrs) version;
-    hash = "sha256-JuhOC6GVhF7dHzb/iKLvPXbp15BEUY+mY2pYYuChusU=";
+    hash = "sha256-2KLoMx8WcVX089ft0RFFjIC9c5Pnr90FaxIiA/r6j/4=";
   };
 
   build-system = [
