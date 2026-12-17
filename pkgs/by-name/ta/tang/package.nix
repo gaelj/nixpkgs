@@ -20,16 +20,25 @@
 
 stdenv.mkDerivation (finalAttrs: {
   pname = "tang";
-  version = "16";
+  version = "17";
 
   src = fetchFromGitHub {
     owner = "latchset";
     repo = "tang";
     tag = "v${finalAttrs.version}";
-    hash = "sha256-YpRoJ6G7Dj7arHwBrfCkroRd2nz/0ItzFmZPFQKjiYo=";
+    hash = "sha256-vOJHylxTvl+qAsyQn2x3ZuNBZCg6/t+qC755JxAnPhM=";
   };
 
   patches = [ ./meson-no-dirs-on-native.patch ];
+
+  # tang 17's `pqc` option defaults to `auto`, and nixpkgs forces
+  # `auto_features=enabled`; nixpkgs' jose 14 lacks the ML-KEM API that tang
+  # probes for, so opt out explicitly instead of failing configure.
+  mesonFlags = [
+    "-Dpqc=disabled"
+    # tang 17's test-keys triggers a GCC 16 -Wformat-truncation warning
+    "-Dwerror=false"
+  ];
 
   nativeBuildInputs = [
     asciidoc
