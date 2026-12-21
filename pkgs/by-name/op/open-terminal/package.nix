@@ -7,14 +7,14 @@
 
 python3Packages.buildPythonApplication (finalAttrs: {
   pname = "open-terminal";
-  version = "0.19.3";
+  version = "0.19.4";
   pyproject = true;
 
   src = fetchFromGitHub {
     owner = "open-webui";
     repo = "open-terminal";
     tag = "v${finalAttrs.version}";
-    hash = "sha256-15ppcNV1dYCd0jBcA8ZvLIPqHeGQgMC3NTTRNhwjXBE=";
+    hash = "sha256-iFzzQyGBhbD9FwczVVuU3kAEqHqfUyQvnYRNhP13/qY=";
   };
 
   build-system = with python3Packages; [ hatchling ];
