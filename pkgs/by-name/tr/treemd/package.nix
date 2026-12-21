@@ -12,7 +12,7 @@
 
 rustPlatform.buildRustPackage (finalAttrs: {
   pname = "treemd";
-  version = "0.13.0";
+  version = "0.15.0";
 
   __structuredAttrs = true;
 
@@ -20,10 +20,10 @@ rustPlatform.buildRustPackage (finalAttrs: {
     owner = "Epistates";
     repo = "treemd";
     tag = "v${finalAttrs.version}";
-    hash = "sha256-Bc2iVy961/2J0mQAwAeknDmTsgYR5S96P0a+bESi0OE=";
+    hash = "sha256-/RscFdmP10N1Or2SKolzhAnJ5wGfVul3hozTrz+KqRU=";
   };
 
-  cargoHash = "sha256-39tIVhbQXciZPMpJ9R5HQwAiAU7tjDc7Wrddm+5QlYs=";
+  cargoHash = "sha256-MImWZPSYqxpueX+jE9afC09NwjZDSAcnpctY48QyJiA=";
 
   nativeBuildInputs = [ pkg-config ];
 
