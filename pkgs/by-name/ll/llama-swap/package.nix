@@ -21,7 +21,7 @@ let
 in
 buildGo127Module (finalAttrs: {
   pname = "llama-swap";
-  version = "285";
+  version = "286";
 
   outputs = [
     "out"
@@ -35,7 +35,7 @@ buildGo127Module (finalAttrs: {
     owner = "mostlygeek";
     repo = "llama-swap";
     tag = "v${finalAttrs.version}";
-    hash = "sha256-N05gJsM6tBAiuPr2WEX3BW8fLOPBJi7Gcvmn7c6oR4M=";
+    hash = "sha256-g0eGQbeaNOCK0dzQn1xCaUDMHKlTPVdbGieL9QWt7So=";
     # populate values that require us to use git. By doing this in postFetch we
     # can delete .git afterwards and maintain better reproducibility of the src.
     leaveDotGit = true;
