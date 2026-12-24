@@ -9,14 +9,14 @@
 
 buildGoModule (finalAttrs: {
   pname = "ovumcy";
-  version = "3.0.0";
+  version = "3.0.1";
   __structuredAttrs = true;
 
   src = fetchFromGitHub {
     owner = "ovumcy";
     repo = "ovumcy-web";
     tag = "v${finalAttrs.version}";
-    hash = "sha256-pTy+vdsFjh//z2lMwav6skyBV4iiaQK51o6zfpZ43kw=";
+    hash = "sha256-aVqL8ma3osDkkBtrTggqk7ILdDjYkDbwZSjcfQkBGQ0=";
   };
 
   # Kept at the top level because nix-update only refreshes `pkg.npmDeps`; it
