@@ -62,7 +62,7 @@ let
           builtins.hashString "sha256" v._secret
         else
           throw "unsupported type: ${builtins.typeOf v}";
-  };
+    };
   };
 
   filteredSettings = lib.converge (lib.filterAttrsRecursive (
@@ -152,9 +152,9 @@ in
 
     phpPackage = mkOption {
       type = types.package;
-      default = pkgs.php84;
-      defaultText = literalExpression "pkgs.php84";
-      description = "PHP package (>= 8.4).";
+      default = pkgs.php85;
+      defaultText = literalExpression "pkgs.php85";
+      description = "PHP package (>= 8.5).";
     };
 
     user = mkOption {

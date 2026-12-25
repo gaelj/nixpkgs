@@ -1,8 +1,8 @@
 {
   lib,
   fetchFromGitHub,
-  php' ? php84,
-  php84,
+  php' ? php85,
+  php85,
   nix-update-script,
   dataDir ? "/var/lib/2fauth",
 }:
@@ -27,17 +27,17 @@ let
 in
 php.buildComposerProject2 (finalAttrs: {
   pname = "2fauth";
-  version = "9.1.0";
+  version = "10.0.0";
   __structuredAttrs = true;
 
   src = fetchFromGitHub {
     owner = "Bubka";
-    repo = "2FAuth" ;
+    repo = "2FAuth";
     tag = "v${finalAttrs.version}";
-    hash = "sha256-PYr6O/l7iokxUT/KskBcotUO5+R6LZReSYv2OvhwQ1g=";
+    hash = "sha256-FALV0gl+RMcmfYelBJ0XG++crWQY7Er9cD48vA9jDUM=";
   };
 
-  vendorHash = "sha256-taBOQoTVFw2iye+2O0ecL8Dx2L9BcXsPCguiBGAaF4k=";
+  vendorHash = "sha256-5DTYFyHc6ZDI/FJzaZkMdMwLEGMrsY7FcPhdJR1Wf3M=";
 
   composerNoDev = true;
   composerNoPlugins = true;
