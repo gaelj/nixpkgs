@@ -8,6 +8,7 @@
   nix-update-script,
   pgvector,
   psycopg,
+  pymssql,
   pytestCheckHook,
   setuptools-scm,
   sqlalchemy-citext,
@@ -17,14 +18,14 @@
 
 buildPythonPackage (finalAttrs: {
   pname = "sqlacodegen";
-  version = "5.0.0";
+  version = "5.0.1";
   pyproject = true;
 
   src = fetchFromGitHub {
     owner = "agronholm";
     repo = "sqlacodegen";
     tag = finalAttrs.version;
-    hash = "sha256-U3nrRxqcTaqU9dL6Dpb8gIlvlGfITvB4O6ApgoiHxqg=";
+    hash = "sha256-EtX2Zr6GmDyFzRTuT9oz2dPyBlgsDGkTXcA9kWt1HX4=";
   };
 
   build-system = [ setuptools-scm ];
@@ -44,6 +45,7 @@ buildPythonPackage (finalAttrs: {
   nativeCheckInputs = [
     mysql-connector-python
     psycopg
+    pymssql
     pytestCheckHook
   ];
 
