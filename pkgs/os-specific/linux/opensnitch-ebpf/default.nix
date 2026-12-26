@@ -43,6 +43,16 @@ stdenv.mkDerivation rec {
   env.KERNEL_DIR = "${kernel.dev}/lib/modules/${kernel.modDirVersion}/source";
   env.KERNEL_HEADERS = "${kernel.dev}/lib/modules/${kernel.modDirVersion}/build";
 
+  postPatch = ''
+    # llvm 23 aborts when the module target triple/data layout does not match
+    # the -march=bpf backend. clang has to emit x86 IR to preprocess the x86
+    # kernel headers (inline asm constraints etc.), so retarget the bitcode
+    # before running llc.
+    substituteInPlace Makefile \
+      --replace-fail '$(LLC) -march=bpf -mcpu=generic -filetype=obj -o $@ $<' \
+        'opt --mtriple=bpf $< -o $@.bpf.bc && $(LLC) -march=bpf -mcpu=generic -filetype=obj -o $@ $@.bpf.bc'
+  '';
+
   extraConfig = ''
     CONFIG_UPROBE_EVENTS=y
   '';
