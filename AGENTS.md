@@ -180,6 +180,17 @@ libraries".
   merged-profile lookup works without one). Do not set `Inherits=hicolor`:
   this tree's hicolor-icon-theme setup hook would self-symlink the theme.
 
+## Fixing a package that does not build
+
+Before debugging a build failure yourself, first check whether upstream
+nixpkgs `master` already has a fix committed for it. Search the master branch
+for recent changes to that package (e.g. `git log` / `git show` against
+`origin/master` or the upstream nixpkgs master). If a fix exists, cherry-pick
+that commit rather than reimplementing it; if it conflicts with this fork's
+reorganized layout, adapt the cherry-pick to the corresponding
+`pkgs/by-name/` subtree. Only work out a fix by hand when upstream master has
+none.
+
 ## Updating an existing package
 
 `nix-update` rewrites `version`/`src.hash` (and `cargoHash`/`vendorHash`/
