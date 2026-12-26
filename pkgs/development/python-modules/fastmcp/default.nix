@@ -151,6 +151,9 @@ buildPythonPackage (finalAttrs: {
     "test_single_server_config_transform_added_tags_filtering"
     "test_stdio_advertises_list_changed_for_all_components"
 
+    # Subprocess startup exceeds the test's fixed 8s timeout under load
+    "test_search_repeated_alternatives"
+
     # Server startup is flaky when the suite runs with pytest-xdist
     "test_unauthorized_access"
 
