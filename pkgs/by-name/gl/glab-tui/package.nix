@@ -23,6 +23,10 @@ rustPlatform.buildRustPackage (finalAttrs: {
 
   cargoHash = "sha256-Yev+34z2bTSXxspUn+vyEqyz2Yz+XulBrXG6avaI5bM=";
 
+  patches = [
+    ./0001-tests-locate-binary-via-cargo-env.patch
+  ];
+
   nativeBuildInputs = [
     makeWrapper
   ];
