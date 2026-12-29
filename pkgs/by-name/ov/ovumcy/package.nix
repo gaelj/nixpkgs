@@ -9,14 +9,14 @@
 
 buildGoModule (finalAttrs: {
   pname = "ovumcy";
-  version = "3.0.1";
+  version = "3.1.0";
   __structuredAttrs = true;
 
   src = fetchFromGitHub {
     owner = "ovumcy";
     repo = "ovumcy-web";
     tag = "v${finalAttrs.version}";
-    hash = "sha256-aVqL8ma3osDkkBtrTggqk7ILdDjYkDbwZSjcfQkBGQ0=";
+    hash = "sha256-wXZ2u/I4AnnZz4hS/B1Lo3nKxumsvUTdSHP+86EcvDg=";
   };
 
   # Kept at the top level because nix-update only refreshes `pkg.npmDeps`; it
@@ -24,7 +24,7 @@ buildGoModule (finalAttrs: {
   npmDeps = fetchNpmDeps {
     name = "ovumcy-frontend-${finalAttrs.version}-npm-deps";
     inherit (finalAttrs) src;
-    hash = "sha256-m1Calbb5NIioiEvt85UojmRlL0oR1WLd2l65q8fF1Oo=";
+    hash = "sha256-5hmp2z+htLz4ogCJK9bh6LETKai3gB+NeYyOCM5dVTg=";
   };
 
   frontend = buildNpmPackage {
@@ -45,7 +45,7 @@ buildGoModule (finalAttrs: {
     substituteInPlace go.mod --replace-fail 'go 1.27.5' 'go 1.27.4'
   '';
 
-  vendorHash = "sha256-8ze+wrthSgn9SsdTXxeriq7s4PqxyRLsk4kdOM1UFUs=";
+  vendorHash = "sha256-Gz2LShO0sI7JvPA1ct4dfN4KyJ54NOEswln/hdVaNC4=";
 
   subPackages = [ "cmd/ovumcy" ];
 
