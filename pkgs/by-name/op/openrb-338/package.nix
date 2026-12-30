@@ -19,17 +19,18 @@
 
 rustPlatform.buildRustPackage (finalAttrs: {
   pname = "openrb-338";
-  version = "2026.1204.1105";
+  version = "2026.1230.1552-2026_31_12_1342";
   __structuredAttrs = true;
 
   src = fetchFromGitHub {
-    owner = "pingw33n";
+    owner = "gaelj";
     repo = "OpenRB-338";
-    tag = "v${finalAttrs.version}";
-    hash = "sha256-/s1gROIXYc6USn+D8CcvY/Gtrn1rCZZFoSzXigyvhds=";
+    # tag = "v${finalAttrs.version}";
+    rev = "feat/apc40-mkii";
+    hash = "sha256-KzAvUtcNzgYsOgXf+hrZUZYiskfRoya0zyWyqC0eWBg=";
   };
 
-  cargoHash = "sha256-7JGYIvcV6FVt+uJZvhmMjDY6zIAHqdrEBeBvFZrZuZc=";
+  cargoHash = "sha256-CQPGsHDBQt9RoiaVc4zLmI579m2+EgO4IMvGf+Lne5w=";
 
   nativeBuildInputs = [
     pkg-config
